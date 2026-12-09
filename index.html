@@ -1,0 +1,1603 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1018">
+<title>edu platform — quizy z informatyki</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1018;--panel:#141d2a;--line:#344256;--text:#f2f6ff;--muted:#aebdd0;--accent:#dbff69;--cyan:#76f6ea;--bad:#ff9bd0;font-family:system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 86% 0%,#20263d 0,transparent 52%),var(--bg);color:var(--text);min-height:100vh}header{border-bottom:1px solid var(--line);background:#0b1018d9}nav,main,footer{max-width:1152px;margin:auto;padding-inline:clamp(16px,5vw,56px)}nav{display:flex;justify-content:space-between;align-items:center;min-height:66px;gap:12px}.brand{font-weight:850;font-size:1.24rem;letter-spacing:-.05em;color:var(--text);text-decoration:none}.brand span{color:var(--accent);margin-right:.45em}.mono,.tag,footer{font-family:ui-monospace,monospace}.mono,.tag{font-size:.77rem;letter-spacing:.065em}.mono,.muted,footer{color:var(--muted)}
+main{padding-block:clamp(24px,5vw,56px)}.hero{position:relative;overflow:hidden;padding:clamp(22px,6vw,64px);border:1px solid var(--line);border-left:4px solid var(--accent);background:repeating-linear-gradient(90deg,transparent 0 35px,#7790a612 35px 36px),repeating-linear-gradient(0deg,transparent 0 35px,#7790a612 35px 36px),linear-gradient(115deg,#182035,#0e2e33);border-radius:8px}.hero h1{font-size:clamp(2.4rem,8vw,5.6rem);line-height:.98;letter-spacing:-.075em;margin:12px 0 18px}.hero h1 span{color:var(--accent)}p{line-height:1.6}.hero p{margin:0;max-width:45ch}.tag{color:var(--cyan);font-weight:750}.section-title{margin:36px 0 16px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:20px;background:var(--panel)}.card h3{margin:14px 0 0}.card p{margin:8px 0 20px;flex:1}.icon{border:1px solid var(--line);border-radius:6px;color:var(--cyan);background:#0c1921;display:grid;place-items:center;width:42px;height:42px;font-size:1.4rem}
+button{font:inherit;font-weight:740;cursor:pointer;background:var(--accent);color:#172007;border:1px solid transparent;border-radius:6px;padding:11px 15px;min-height:46px}button:hover:not(:disabled){filter:brightness(1.12)}button:disabled{opacity:.55;cursor:default}.ghost{color:var(--text);background:#1c2636;border-color:var(--line)}.card button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:8px}.card .mono{margin-bottom:10px}:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}h1:focus,h2:focus{outline:none}
+.quiz{max-width:790px;margin:auto}.quiz-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}progress{width:100%;height:8px;display:block;margin:10px 0 20px;accent-color:var(--accent)}.question{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:clamp(16px,4vw,36px)}.question h1{line-height:1.18;font-size:clamp(1.5rem,5vw,2.2rem);margin:.6em 0;overflow-wrap:anywhere}fieldset{padding:0;border:0;margin:0 0 18px;min-width:0}legend{padding:0;margin-bottom:10px}.option{display:flex;align-items:center;gap:12px;padding:12px;background:#0e1723;border:1px solid var(--line);border-radius:6px;margin-top:8px;min-height:52px;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}.option:has(input:checked){border-color:var(--cyan);background:#183039}.option.ok{border-color:var(--accent);background:#24331c}.option.wrong{border-color:var(--bad);background:#38263a}.option input{margin:0;min-width:19px;width:19px;height:19px;accent-color:var(--accent)}.feedback{border-left:3px solid var(--accent);padding:12px 15px;margin-bottom:18px;background:#202d24}.feedback.bad{border-color:var(--bad);background:#32243a}.feedback p{margin:6px 0 0}.actions{display:flex;gap:10px;flex-wrap:wrap}.score{color:var(--accent);font-size:clamp(2.5rem,10vw,5rem);font-weight:850;margin:0;line-height:1.15}footer{padding-block:10px 30px;font-size:.78rem}footer p{border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.grid{grid-template-columns:1fr}.actions button{flex:1 1 100%}nav .mono{font-size:.68rem}.section-title{margin-top:24px}}
+
+nav.site-nav{flex-wrap:wrap;padding-block:10px}.site-links{display:flex;gap:4px}.site-links a,.study-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;color:var(--text);border:1px solid transparent;border-radius:6px;text-decoration:none}.site-links a[aria-current="page"],.site-links a:hover,.study-links a:hover{color:var(--accent);border-color:var(--line);background:#1c2636}
+.study-hero h1{font-size:clamp(2rem,7vw,4.6rem)}.study-links{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin:20px 0;padding:0;min-height:auto}.study-links a{background:#141d2a;border-color:var(--line)}.study-subject{scroll-margin-top:16px;margin-block:36px}.study-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.study-card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:clamp(14px,3vw,24px)}.study-card h3{margin:0 0 16px}.study-card p:last-child{margin-bottom:0}.study-card figure{margin:0}.study-card figcaption{color:var(--muted);font-size:.875rem}
+.study-flow{list-style:none;padding:0;display:flex;align-items:center;gap:20px;flex-wrap:wrap}.study-flow li{position:relative;padding:8px;border:1px solid #437674;background:#112629;color:var(--cyan);border-radius:5px}.study-flow li+li:before{content:'→';position:absolute;left:-18px;color:var(--cyan)}.study-formula{padding:10px 12px;background:#1f2c1e;color:var(--accent);border-left:3px solid var(--accent);font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+.study-table{overflow:auto}.study-table table{border-collapse:collapse;width:100%;text-align:left;font-size:.88rem}.study-table :is(th,td){padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.study-table thead th{color:var(--cyan);background:#142b36}.study-table tbody th{color:var(--text)}.study-bars{list-style:none;padding:0;display:grid;gap:10px}.study-bars li{display:grid;grid-template-columns:5.2em minmax(0,1fr) 3em;gap:8px;align-items:center;font-family:ui-monospace,monospace}.study-track{height:10px;background:#26344a;border-radius:8px}.study-track i{height:100%;display:block;background:var(--cyan);border-radius:8px}
+@media(max-width:740px){.study-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.study-flow{display:grid;align-items:start;gap:18px}.study-flow li+li:before{content:'↓';top:-21px;left:12px}}
+</style>
+</head>
+<body>
+<header><nav class="site-nav" aria-label="Nawigacja główna"><a class="brand" href="./index.html"><span aria-hidden="true">&gt;_</span>edu platform</a><div class="site-links"><a id="quiz-link" href="#quizy">Quizy</a><a id="study-link" href="#materialy">Materiały</a></div></nav></header>
+<main id="app"></main>
+<template id="study-board"><section class="hero study-hero"><h1 tabindex="-1">Tablica <span>do nauki.</span></h1><p>Po 20 kart na każdy przedmiot. Schematy, wzory i przykłady obliczeń.</p></section><nav class="study-links" aria-label="Przedmioty na tablicy"><a href="#materialy-1" aria-label="Algorytmy i struktury danych">Algorytmy</a><a href="#materialy-2" aria-label="Architektura komputerów">Architektura</a><a href="#materialy-3" aria-label="Programowanie obiektowe">Programowanie</a><a href="#materialy-4" aria-label="Probabilistyka i statystyka">Statystyka</a><a href="#materialy-5" aria-label="Sieci komputerowe">Sieci</a></nav><section class="study-subject" id="materialy-1"><h2>Algorytmy i struktury danych <span class="mono">· 20 kart</span></h2><div class="study-grid"><article class="study-card"><h3>Jak rośnie koszt?</h3><figure><figcaption>Dla n = 64 · skala logarytmiczna słupków</figcaption><ul class="study-bars"><li><span>log₂ n</span><span class="study-track" aria-hidden="true"><i style="width:21.5%"></i></span><strong>6</strong></li><li><span>n</span><span class="study-track" aria-hidden="true"><i style="width:50.0%"></i></span><strong>64</strong></li><li><span>n log₂ n</span><span class="study-track" aria-hidden="true"><i style="width:71.5%"></i></span><strong>384</strong></li><li><span>n²</span><span class="study-track" aria-hidden="true"><i style="width:100.0%"></i></span><strong>4096</strong></li></ul></figure><p>Wyszukiwanie binarne w uporządkowanej tablicy odrzuca połowę zakresu w każdym kroku. Dwie zagnieżdżone pętle po n iteracji wykonają n² operacji wewnętrznych.</p></article><article class="study-card"><h3>Kolejka, stos i kopiec</h3><div class="study-table" tabindex="0" role="region" aria-label="Kolejka, stos i kopiec"><table><thead><tr><th scope="col">Struktura</th><th scope="col">Co zdejmujesz?</th><th scope="col">Przykładowe użycie</th></tr></thead><tbody><tr><th scope="row">Kolejka FIFO</th><td>Najstarszy element</td><td>BFS</td></tr><tr><th scope="row">Stos LIFO</th><td>Najnowszy element</td><td>DFS, wywołania funkcji</td></tr><tr><th scope="row">Kopiec minimalny</th><td>Element o najmniejszym kluczu</td><td>Kolejka priorytetowa w Dijkstrze</td></tr></tbody></table></div></article><article class="study-card"><h3>BFS na grafie nieważonym</h3><ol class="study-flow"><li>Warstwa 0: A</li><li>Warstwa 1: B, C</li><li>Warstwa 2: D</li></ol><p>Dla krawędzi A–B, A–C, B–D i C–D droga A→D ma minimum 2 krawędzie. BFS trzyma odkryte wierzchołki w kolejce. W grafie z nieujemnymi wagami najkrótszą drogę według sumy wag znajdzie Dijkstra.</p></article><article class="study-card"><h3>Sortowania w pigułce</h3><div class="study-table" tabindex="0" role="region" aria-label="Sortowania w pigułce"><table><thead><tr><th scope="col">Metoda</th><th scope="col">Czas w najgorszym przypadku</th><th scope="col">Stabilna typowo?</th></tr></thead><tbody><tr><th scope="row">Wstawianie</th><td>Θ(n²)</td><td>Tak</td></tr><tr><th scope="row">Scalanie</th><td>Θ(n log n)</td><td>Tak</td></tr><tr><th scope="row">Quicksort</th><td>Θ(n²)</td><td>Nie</td></tr><tr><th scope="row">Heapsort</th><td>Θ(n log n)</td><td>Nie</td></tr></tbody></table></div><p>Stabilność zachowuje kolejność rekordów o równych kluczach. Quicksort z losowym wyborem pivota ma oczekiwany czas Θ(n log n).</p></article><article class="study-card"><h3>Najgorszy przypadek i notacja Θ</h3><p class="study-formula">3n² + 20n + 4 → Θ(n²)</p><p>Θ określa rząd wzrostu zarówno od góry, jak i od dołu. Samo O określa tylko ograniczenie górne.</p></article><article class="study-card"><h3>Podwajanie licznika</h3><p class="study-formula">1 → 2 → 4 → 8 → 16</p><p>Dla n = 20 pętla z warunkiem i ≤ n i aktualizacją i *= 2 wykona 5 iteracji. Dla n ≥ 1 liczba iteracji to ⌊log₂ n⌋ + 1.</p></article><article class="study-card"><h3>Drzewo rekurencji</h3><p class="study-formula">2T(n/2) + n → Θ(n log n)</p><p>Na danym poziomie suma rozmiarów podproblemów wynosi n. Dla n będącego potęgą dwójki jest log₂ n poziomów podziału, a liście razem kosztują Θ(n).</p></article><article class="study-card"><h3>Wyszukiwanie binarne krok po kroku</h3><p class="study-formula">[2, 4, 7, 9, 12] → 7 → 12 → 9</p><p>Szukając 9, po odczycie 7 bierzemy prawy fragment [9, 12]. Wybierając górny środek, trafiamy w 12, po czym zostaje 9.</p></article><article class="study-card"><h3>Tablica a lista jednokierunkowa</h3><p class="study-formula">Tablica A[i] → Θ(1) · Lista L[i] → Θ(i + 1)</p><p>Tablica oblicza adres z indeksu. Lista przechodzi przez odsyłacze, ale po znanym węźle można wstawić nowy element w Θ(1).</p></article><article class="study-card"><h3>Koszt amortyzowany tablicy</h3><p class="study-formula">1 + 2 + 4 + 8 + … &lt; 2n</p><p>Jeśli pojemność rośnie dwukrotnie, n dopisań kosztuje razem Θ(n). Pojedyncze dopisanie przy pełnej tablicy może kosztować Θ(n).</p></article><article class="study-card"><h3>Wstawianie do kopca minimalnego</h3><p class="study-formula">[2, 5, 7] + 1 → [2, 5, 7, 1] → [1, 2, 7, 5]</p><p>Nowy element wędruje w górę, dopóki jest mniejszy od rodzica. Koszt zależy od wysokości kopca i wynosi O(log n).</p></article><article class="study-card"><h3>Kolizje w tablicy haszującej</h3><p class="study-formula">h(k) = k mod 5 → h(2) = h(7) = 2</p><p>Przy łańcuchowaniu oba klucze trafiają do tego samego koszyka. Przy dobrym rozkładzie i ograniczonym zapełnieniu wyszukiwanie trwa oczekiwanie O(1).</p></article><article class="study-card"><h3>BST i przejście in-order</h3><p class="study-formula">Lewe poddrzewo → korzeń → prawe poddrzewo</p><p>Dla korzenia 8 z dziećmi 3 i 10 otrzymasz 3, 8, 10. Wyszukiwanie kosztuje O(h), gdzie h to wysokość drzewa.</p></article><article class="study-card"><h3>DFS i cofanie</h3><p class="study-formula">A → B → D → powrót do B → powrót do A → C</p><p>DFS rozwija jedną gałąź do końca przed przejściem do następnej. Zbiór odwiedzonych zapobiega zapętleniu w grafie.</p></article><article class="study-card"><h3>Sprawdzanie drzewa</h3><p class="study-formula">12 wierzchołków → 11 krawędzi w drzewie</p><p>Spójny graf nieskierowany o n wierzchołkach i n−1 krawędziach jest drzewem. Sama liczba krawędzi bez sprawdzenia spójności nie wystarcza.</p></article><article class="study-card"><h3>Lista i macierz sąsiedztwa</h3><p class="study-formula">Lista Θ(V+E) · Macierz Θ(V²)</p><p>Lista pozwala przejrzeć tylko istniejących sąsiadów. Macierz daje sprawdzenie konkretnej krawędzi w Θ(1).</p></article><article class="study-card"><h3>Porządek topologiczny</h3><p class="study-formula">A→C, B→C → A,B,C lub B,A,C</p><p>Każdy wierzchołek musi poprzedzić swoich następców. Cykl uniemożliwia uzyskanie takiej kolejności.</p></article><article class="study-card"><h3>Relaksacja w Dijkstrze</h3><p class="study-formula">d(B) = 3, w(B,C) = 4, d(C) = 9 → nowe d(C) = 7</p><p>Jeżeli droga przez B jest krótsza, aktualizujemy odległość C i jego poprzednika. Standardowa wersja algorytmu wymaga nieujemnych wag.</p></article><article class="study-card"><h3>Kruskal i cykl</h3><p class="study-formula">AB = 1, BC = 2, AC = 3 → wybierz AB i BC</p><p>Rozważ krawędzie od najlżejszej. Pomiń AC, bo A i C są już w jednej składowej. Union-find pozwala szybko sprawdzić, czy składowe są różne.</p></article><article class="study-card"><h3>Programowanie dynamiczne</h3><p class="study-formula">F(5) = F(4) + F(3)</p><p>Rekurencja bez pamięci wielokrotnie przelicza F(3). Memoizacja oblicza wynik przy pierwszym żądaniu, a tabulacja uzupełnia wyniki od dołu.</p></article></div></section><section class="study-subject" id="materialy-2"><h2>Architektura komputerów <span class="mono">· 20 kart</span></h2><div class="study-grid"><article class="study-card"><h3>Hierarchia pamięci</h3><ol class="study-flow"><li>Rejestry</li><li>Cache L1/L2/L3</li><li>RAM</li><li>SSD</li></ol><p>Bliżej procesora pamięć jest zwykle szybsza i mniejsza. Typowa cache procesora korzysta z SRAM, a pamięć operacyjna z DRAM. Trafienie odczytu do cache oszczędza dostęp do niższego poziomu.</p></article><article class="study-card"><h3>U2 na 8 bitach</h3><p class="study-formula">1111 1011₂ = 251 − 256 = −5</p><p>Jeśli najstarszy bit jest równy 1, od wartości bez znaku odejmij 256. Alternatywnie przypisz najstarszemu bitowi wagę −128. Zakres to −128…127.</p></article><article class="study-card"><h3>Potok instrukcji</h3><div class="study-table" tabindex="0" role="region" aria-label="Potok instrukcji"><table><thead><tr><th scope="col">Instrukcja</th><th scope="col">Cykl 1</th><th scope="col">Cykl 2</th><th scope="col">Cykl 3</th><th scope="col">Cykl 4</th><th scope="col">Cykl 5</th></tr></thead><tbody><tr><th scope="row">A</th><td>Pobierz</td><td>Dekoduj</td><td>Wykonaj</td><td>—</td><td>—</td></tr><tr><th scope="row">B</th><td>—</td><td>Pobierz</td><td>Dekoduj</td><td>Wykonaj</td><td>—</td></tr><tr><th scope="row">C</th><td>—</td><td>—</td><td>Pobierz</td><td>Dekoduj</td><td>Wykonaj</td></tr></tbody></table></div><p>Uproszczony potok trzystopniowy. W trzecim cyklu procesor obsługuje trzy instrukcje na różnych etapach. Zależność danych lub błędna predykcja skoku może zaburzyć ten rytm.</p></article><article class="study-card"><h3>Cache i wydajność CPU</h3><p class="study-formula">AMAT = 2 ns + 0,05 × 60 ns = 5 ns</p><p>Dodaj czas trafienia do iloczynu częstości chybień i dodatkowej kary. Czas CPU licz osobno jako liczba instrukcji × CPI ÷ częstotliwość zegara.</p></article><article class="study-card"><h3>Pozycje w systemie szesnastkowym</h3><p class="study-formula">0x2F = 2 × 16 + 15 = 47₁₀</p><p>Pozycje od prawej mają wagi 1, 16, 256 itd. Każda cyfra szesnastkowa odpowiada dokładnie czterem bitom.</p></article><article class="study-card"><h3>Przepełnienie w U2</h3><p class="study-formula">100 + 60 → 10100000₂ → −96 na 8 bitach</p><p>Dwie dodatnie liczby dały wynik o ustawionym bicie znaku. Matematyczna suma 160 wykracza poza zakres −128…127.</p></article><article class="study-card"><h3>Kolejność bajtów</h3><p class="study-formula">0x12345678 → 78 · 56 · 34 · 12 w little-endian</p><p>Bajty podano od najniższego adresu. W big-endian pod najniższym adresem znajdzie się 12.</p></article><article class="study-card"><h3>Lokalność odwołań</h3><p class="study-formula">A[0] → A[1] → A[2] → A[0]</p><p>Dostęp do kolejnych elementów pokazuje lokalność przestrzenną, a powrót do A[0] pokazuje lokalność czasową.</p></article><article class="study-card"><h3>Przesunięcie w linii cache</h3><p class="study-formula">64 B = 2⁶ B → 6 bitów przesunięcia</p><p>W 32-bitowym adresie z 256 zbiorami cache pozostałe pola to 8 bitów indeksu zbioru i 18 bitów znacznika.</p></article><article class="study-card"><h3>Zapis odroczony do pamięci</h3><p class="study-formula">Zapis w cache → dirty → zapis niżej przy zastąpieniu</p><p>W write-back zmodyfikowana linia może tymczasowo różnić się od niższego poziomu. W write-through zapis jest przekazywany niżej od razu.</p></article><article class="study-card"><h3>Strona i ramka</h3><p class="study-formula">4 KiB = 4096 B = 2¹² B → 12 bitów przesunięcia</p><p>Translacja zmienia numer strony wirtualnej na numer ramki fizycznej. Przesunięcie w obrębie strony pozostaje takie samo.</p></article><article class="study-card"><h3>TLB i odwołanie do pamięci</h3><p class="study-formula">Adres wirtualny → translacja → adres fizyczny</p><p>TLB przechowuje niedawne mapowania. Chybienie w TLB może wymagać odczytu tablic stron i nie musi oznaczać, że strony nie ma w RAM.</p></article><article class="study-card"><h3>DRAM i SRAM</h3><p class="study-formula">DRAM → ładunek · SRAM → układ bistabilny</p><p>DRAM wymaga odświeżania. SRAM jej nie wymaga przy zapewnionym zasilaniu. Obie tracą stan po odłączeniu zasilania.</p></article><article class="study-card"><h3>Przepustowość magistrali</h3><p class="study-formula">64 bity ÷ 8 × 100 MHz = 800 MB/s</p><p>To maksimum przy jednym transferze na cykl i pełnym wykorzystaniu magistrali. MB/s liczymy w milionach bajtów na sekundę.</p></article><article class="study-card"><h3>Przesył DMA</h3><p class="study-formula">CPU konfiguruje → kontroler przesyła → przerwanie sygnalizuje koniec</p><p>CPU może wykonywać inne zadania, podczas gdy kontroler przekazuje blok danych między urządzeniem a pamięcią.</p></article><article class="study-card"><h3>ISA i mikroarchitektura</h3><p class="study-formula">Jedna ISA → różne potoki i pamięci cache</p><p>ISA określa instrukcje i stan widoczny dla programu. Mikroarchitektura opisuje, jak konkretny procesor realizuje tę specyfikację.</p></article><article class="study-card"><h3>Maska bitowa i ALU</h3><p class="study-formula">1101 AND 0011 = 0001</p><p>Maska 0011 zostawia dwa najmłodsze bity. ALU może wykonywać podobne operacje logiczne oraz arytmetyczne.</p></article><article class="study-card"><h3>Liczby IEEE 754</h3><p class="study-formula">Normalna binary32: znak × 1.ułamek × 2^(wykładnik − 127)</p><p>Format ma 1 bit znaku, 8 wykładnika i 23 pola ułamka. Zera, liczby subnormalne, nieskończoności i NaN mają osobne reguły.</p></article><article class="study-card"><h3>SIMD na czterech elementach</h3><p class="study-formula">[1, 2, 3, 4] + [10, 20, 30, 40] → [11, 22, 33, 44]</p><p>Jedna instrukcja wektorowa może wykonać cztery niezależne dodawania elementów o odpowiadających pozycjach.</p></article><article class="study-card"><h3>Prawo Amdahla</h3><p class="study-formula">25% seryjnie → limit 1 / 0,25 = 4×</p><p>Dla czterech rdzeni, przy idealnym przyspieszeniu części równoległej, wynik to 1 / (0,25 + 0,75/4) ≈ 2,29×.</p></article></div></section><section class="study-subject" id="materialy-3"><h2>Programowanie obiektowe <span class="mono">· 20 kart</span></h2><div class="study-grid"><article class="study-card"><h3>Klasa, instancja i hermetyzacja</h3><ol class="study-flow"><li>Klasa Konto</li><li>Instancja: konto Janka</li><li>wpłać(100)</li></ol><p>Klasa opisuje stan i zachowanie. Instancja ma własne saldo. Metoda wpłać może odrzucać kwoty niedodatnie, a prywatne pole saldo utrudnia ominięcie tej reguły.</p></article><article class="study-card"><h3>Dwie metody o tej samej nazwie</h3><div class="study-table" tabindex="0" role="region" aria-label="Dwie metody o tej samej nazwie"><table><thead><tr><th scope="col">Mechanizm w Javie</th><th scope="col">Przykład</th><th scope="col">Wybór</th></tr></thead><tbody><tr><th scope="row">Przeciążenie</th><td>drukuj(int) i drukuj(String)</td><td>Na podstawie dostępnych sygnatur i typów argumentów podczas kompilacji</td></tr><tr><th scope="row">Przesłonięcie</th><td>Dog implementuje własne speak() z Animal</td><td>Podczas wykonania według typu obiektu</td></tr></tbody></table></div><p class="study-formula">Animal a = new Dog(); a.speak(); → Dog.speak()</p></article><article class="study-card"><h3>Kiedy użyć wzorca?</h3><div class="study-table" tabindex="0" role="region" aria-label="Kiedy użyć wzorca?"><table><thead><tr><th scope="col">Cel</th><th scope="col">Wzorzec</th><th scope="col">Przykład</th></tr></thead><tbody><tr><th scope="row">Podmienić algorytm</th><td>Strategy</td><td>Rabat procentowy lub kwotowy</td></tr><tr><th scope="row">Powiadomić odbiorców</th><td>Observer</td><td>Zmiana statusu zamówienia</td></tr><tr><th scope="row">Dopasować interfejs</th><td>Adapter</td><td>Podłączenie innej bramki płatniczej</td></tr><tr><th scope="row">Dodać funkcję przez opakowanie</th><td>Decorator</td><td>Pomiar czasu wykonania usługi</td></tr></tbody></table></div></article><article class="study-card"><h3>SOLID w praktyce</h3><div class="study-table" tabindex="0" role="region" aria-label="SOLID w praktyce"><table><thead><tr><th scope="col">Zasada</th><th scope="col">Przykład zastosowania</th></tr></thead><tbody><tr><th scope="row">S · jedna odpowiedzialność</th><td>Oddziel walidację zamówienia od eksportu PDF</td></tr><tr><th scope="row">O · otwarte na rozszerzenie</th><td>Dodaj strategię rabatu przez nową implementację</td></tr><tr><th scope="row">L · podstawienie</th><td>Każda implementacja respektuje kontrakt typu bazowego</td></tr><tr><th scope="row">I · segregacja interfejsów</th><td>Rozdziel drukowanie i skanowanie</td></tr><tr><th scope="row">D · odwrócenie zależności</th><td>Usługa zależy od interfejsu repozytorium</td></tr></tbody></table></div></article><article class="study-card"><h3>Stan dwóch instancji</h3><p class="study-formula">a = new Konto(); b = new Konto(); a.wpłać(100);</p><p>Jeśli saldo jest polem instancji i oba konta startują z zerem, po operacji a ma 100, a b ma 0. Pole statyczne jest współdzielone przez instancje.</p></article><article class="study-card"><h3>Niezmiennik obiektu</h3><p class="study-formula">saldo ≥ 0 → wypłata tylko przy kwocie dodatniej i ≤ saldu</p><p>Metoda sprawdza warunek przed zmianą stanu, a konstruktor ustala poprawny stan początkowy.</p></article><article class="study-card"><h3>Kompozycja i dziedziczenie</h3><p class="study-formula">Zamówienie ma Pozycje · Pies jest Zwierzęciem</p><p>Kompozycja łączy współpracujące obiekty. Dziedziczenie jest uzasadnione, gdy obiekt podtypu spełnia kontrakt typu bazowego.</p></article><article class="study-card"><h3>Podstawienie w praktyce</h3><p class="study-formula">Kontrakt: akceptuj każdą kwotę &gt; 0 → podtyp też ją akceptuje</p><p>Podtyp wymagający minimalnej kwoty 100 wzmacnia warunek wejściowy i może złamać działający kod klienta.</p></article><article class="study-card"><h3>Wstrzyknięcie zależności</h3><p class="study-formula">new Serwis(konkretneRepozytorium)</p><p>Serwis otrzymuje repozytorium przez konstruktor jako interfejs. Test może przekazać prostą implementację przechowującą dane w pamięci.</p></article><article class="study-card"><h3>Kopia obronna</h3><p class="study-formula">Lista wejściowa → kopia → prywatne pole</p><p>Jeżeli obiekt zachowa oryginalną modyfikowalną listę, jej właściciel może zmienić jego stan. Przy modyfikowalnych elementach sama kopia listy może nie wystarczyć.</p></article><article class="study-card"><h3>Konstruktor i nadklasa</h3><p class="study-formula">new Dog(&quot;Reks&quot;) → super(&quot;Reks&quot;) → inicjalizacja Dog</p><p>Własny konstruktor podklasy wybiera sposób uruchomienia konstruktora nadklasy. Konstruktory w Javie nie są dziedziczone.</p></article><article class="study-card"><h3>Klasa abstrakcyjna</h3><p class="study-formula">abstract Figura → Koło i Prostokąt</p><p>Figura może definiować wspólny stan i metodę abstrakcyjną pole(). Bezpośrednio tworzymy instancje konkretnych figur.</p></article><article class="study-card"><h3>Interfejs i implementacja</h3><p class="study-formula">Repozytorium → SqlRepozytorium / RepozytoriumWMemorii</p><p>Klient korzysta z kontraktu, więc może zamienić implementację bez zmiany kodu wywołań.</p></article><article class="study-card"><h3>Kontrakt equals i hashCode</h3><p class="study-formula">a.equals(b) → a.hashCode() == b.hashCode()</p><p>Identyczny hash nie oznacza równości, bo kolizje są dozwolone. Kolekcja haszująca rozstrzyga kolizję przez porównanie kluczy.</p></article><article class="study-card"><h3>Mutowanie klucza mapy</h3><p class="study-formula">put(klucz) → zmiana pola w hashCode → get(klucz) może zawieść</p><p>HashMap wybrała koszyk na podstawie starego hasha. Klucz powinien zachować właściwości używane do porównań i haszowania.</p></article><article class="study-card"><h3>Niskie sprzężenie</h3><p class="study-formula">Usługa zamówień → publiczny kontrakt płatności</p><p>Klient nie musi wiedzieć, jak bramka przechowuje poświadczenia czy realizuje operację. Wąski kontrakt ogranicza wpływ zmian.</p></article><article class="study-card"><h3>Kolejność w dekoratorach</h3><p class="study-formula">Pomiar(Logowanie(Repozytorium))</p><p>Wywołanie przechodzi przez warstwy od zewnętrznej do wewnętrznej. Zmiana kolejności może zmienić zakres mierzonego czasu.</p></article><article class="study-card"><h3>Powiadomienia i subskrypcja</h3><p class="study-formula">Rejestracja → zmiana stanu → powiadomienie → wypisanie</p><p>Observer rozdziela źródło zdarzenia od jego odbiorców. Wypisanie zapobiega dalszym powiadomieniom obiektu, który ich już nie potrzebuje.</p></article><article class="study-card"><h3>Adapter na przykładzie</h3><p class="study-formula">Klient wywołuje zapłać(kwota) → adapter wywołuje charge(cents)</p><p>Adapter tłumaczy sygnaturę i jednostki, np. 12,50 zł przelicza na 1250 groszy.</p></article><article class="study-card"><h3>Strategy na przykładzie</h3><p class="study-formula">Rabat 10% od 150 zł → 15 zł · Rabat stały → 20 zł</p><p>Obie strategie realizują ten sam kontrakt naliczania rabatu. Koszyk deleguje do aktualnie wybranej implementacji.</p></article></div></section><section class="study-subject" id="materialy-4"><h2>Probabilistyka i statystyka <span class="mono">· 20 kart</span></h2><div class="study-grid"><article class="study-card"><h3>Bayes na 10 000 produktów</h3><div class="study-table" tabindex="0" role="region" aria-label="Bayes na 10 000 produktów"><table><thead><tr><th scope="col">Stan</th><th scope="col">Liczba</th><th scope="col">Wynik dodatni</th></tr></thead><tbody><tr><th scope="row">Wadliwe, 1%</th><td>100</td><td>90 przy czułości 90%</td></tr><tr><th scope="row">Sprawne, 99%</th><td>9900</td><td>891 przy 9% fałszywych alarmów</td></tr></tbody></table></div><p class="study-formula">P(wada ∣ dodatni) = 90 ÷ (90 + 891) ≈ 9,2%</p><p>W mianowniku są wszystkie wyniki dodatnie. Czułość 90% odpowiada na pytanie o dodatni test wśród wadliwych produktów.</p></article><article class="study-card"><h3>Dopasuj rozkład do zadania</h3><div class="study-table" tabindex="0" role="region" aria-label="Dopasuj rozkład do zadania"><table><thead><tr><th scope="col">Rozkład</th><th scope="col">Co opisuje?</th><th scope="col">Przykład</th></tr></thead><tbody><tr><th scope="row">Dwumianowy</th><td>Sukcesy w n niezależnych próbach o wspólnym p</td><td>Liczba orłów w 10 rzutach</td></tr><tr><th scope="row">Geometryczny</th><td>Liczba prób do pierwszego sukcesu przy stałym p</td><td>Ile rzutów do pierwszej szóstki</td></tr><tr><th scope="row">Poissona</th><td>Liczba zdarzeń w ustalonym czasie przy stałej intensywności i niezależnych przyrostach</td><td>Zgłoszenia w ciągu godziny</td></tr><tr><th scope="row">Normalny</th><td>Ciągły model opisany średnią i wariancją</td><td>Model błędu pomiaru</td></tr></tbody></table></div></article><article class="study-card"><h3>Przedział ufności średniej</h3><p class="study-formula">Średnia ± z × σ / √n</p><p>Wzór dla znanego σ i niezależnej próby z rozkładu normalnego lub odpowiedniego przybliżenia normalnego. Dla σ = 12 i n = 36 błąd standardowy wynosi 2, a przy 95% margines to 1,96 × 2 = 3,92.</p></article><article class="study-card"><h3>Decyzja w teście hipotezy</h3><ol class="study-flow"><li>Ustal H₀ i α</li><li>Oblicz p-value</li><li>Porównaj p z α</li></ol><div class="study-table" tabindex="0" role="region" aria-label="Decyzja w teście hipotezy"><table><thead><tr><th scope="col">Warunek</th><th scope="col">Decyzja</th></tr></thead><tbody><tr><th scope="row">p ≤ α</th><td>Odrzuć H₀</td></tr><tr><th scope="row">p &gt; α</th><td>Brak podstaw do odrzucenia H₀</td></tr></tbody></table></div><p>Błąd I rodzaju to odrzucenie prawdziwej H₀. Błąd II rodzaju to nieodrzucenie fałszywej H₀. Istotność testu i wielkość efektu to odrębne informacje.</p></article><article class="study-card"><h3>Suma dwóch zdarzeń</h3><p class="study-formula">0,4 + 0,5 − 0,2 = 0,7</p><p>Dodając prawdopodobieństwa A i B, liczysz część wspólną dwa razy. Odejmij P(A∩B), żeby każda możliwość została policzona raz.</p></article><article class="study-card"><h3>Niezależne a rozłączne</h3><p class="study-formula">Niezależne: P(A∩B) = P(A)P(B) · Rozłączne: P(A∩B) = 0</p><p>Dwa rozłączne zdarzenia o dodatnich prawdopodobieństwach są zależne. Wynik jednego wyklucza drugie.</p></article><article class="study-card"><h3>Prawdopodobieństwo warunkowe</h3><p class="study-formula">P(A∣B) = P(A∩B) / P(B)</p><p>Z 40 osób w grupie B 10 spełnia A. P(A∣B) = 10/40 = 25%, niezależnie od liczby osób poza grupą B.</p></article><article class="study-card"><h3>Losowanie bez zwracania</h3><p class="study-formula">2 czerwone i 3 niebieskie → P(dwie czerwone) = 2/5 × 1/4 = 1/10</p><p>Po pierwszym sukcesie zostaje jedna czerwona kula wśród czterech. Prawdopodobieństwo następnego sukcesu zależy od poprzedniego wyniku.</p></article><article class="study-card"><h3>Obliczenie dwumianowe</h3><p class="study-formula">P(X = 2) = 3 × (1/2)² × (1/2) = 3/8</p><p>W trzech rzutach dokładnie dwa orły występują w trzech ustawieniach. Każde ma prawdopodobieństwo 1/8.</p></article><article class="study-card"><h3>Zdarzenie dopełniające</h3><p class="study-formula">P(co najmniej jeden orzeł) = 1 − (1/2)³ = 7/8</p><p>Łatwiej policzyć przypadek bez orłów w trzech niezależnych rzutach niż dodawać osobno szanse na jeden, dwa i trzy orły.</p></article><article class="study-card"><h3>Wartość oczekiwana</h3><p class="study-formula">25% szans na 12 zł i 75% na 0 zł → E(X) = 3 zł</p><p>To średnia ważona prawdopodobieństwami. W pojedynczej próbie wynik 3 zł nie musi być możliwy.</p></article><article class="study-card"><h3>Wariancja po przekształceniu</h3><p class="study-formula">Y = 2X + 3 → Var(Y) = 4Var(X)</p><p>Przesunięcie o 3 nie zmienia rozrzutu. Pomnożenie obserwacji przez 2 podwaja odchylenie standardowe i mnoży wariancję przez 4.</p></article><article class="study-card"><h3>Mediana a obserwacja odstająca</h3><p class="study-formula">[1, 3, 8, 10, 100] → mediana 8 · średnia 24,4</p><p>Zamiana 100 na 1000 zmienia średnią na 204,4, a mediana pozostaje równa 8. Mediana zależy od pozycji, a średnia od wszystkich wartości.</p></article><article class="study-card"><h3>Rozstęp międzykwartylowy</h3><p class="study-formula">Q₁ = 12, Q₃ = 20 → IQR = 8</p><p>IQR opisuje szerokość środkowej połowy danych. Zewnętrzne skrajności mają mniejszy wpływ niż na pełny rozstęp.</p></article><article class="study-card"><h3>Standaryzacja z-score</h3><p class="study-formula">z = (70 − 50) / 10 = 2</p><p>Obserwacja znajduje się dwa odchylenia standardowe nad średnią. Ujemny z-score oznacza wynik poniżej średniej.</p></article><article class="study-card"><h3>Korelacja i nieliniowość</h3><p class="study-formula">X: −2, −1, 0, 1, 2 · Y = X² · Pearson r = 0</p><p>Związek między zmiennymi jest ścisły, ale symetryczny i nieliniowy. Pearson mierzy wpływ liniowy i może go tu nie wykryć.</p></article><article class="study-card"><h3>Centralne twierdzenie graniczne</h3><p class="study-formula">Standaryzowana średnia → N(0,1) dla dużych prób</p><p>Klasyczna wersja dotyczy niezależnych obserwacji o tym samym rozkładzie i skończonej dodatniej wariancji. Przybliżenie dotyczy średniej, nie pojedynczych obserwacji.</p></article><article class="study-card"><h3>Jak próba wpływa na błąd standardowy?</h3><p class="study-formula">n = 36 → σ/6 · n = 144 → σ/12</p><p>Cztery razy większa próba daje dwa razy mniejszy błąd standardowy średniej, jeśli obserwacje są niezależne i mają wspólne σ.</p></article><article class="study-card"><h3>Test chi-kwadrat dla tabeli</h3><p class="study-formula">Oczekiwana liczność = suma wiersza × suma kolumny ÷ liczebność</p><p>Dla sum 20 i 30 przy 100 obserwacjach w danej komórce oczekujemy 6 przy H₀ niezależności. Statystyka sumuje (O−E)²/E po komórkach.</p></article><article class="study-card"><h3>Błąd systematyczny w ankiecie</h3><p class="study-formula">Ankieta tylko na forum → pominięci użytkownicy spoza forum</p><p>Więcej odpowiedzi z tej samej grupy nie naprawi braku reprezentacji. Sposób doboru próby jest równie ważny jak jej liczebność.</p></article></div></section><section class="study-subject" id="materialy-5"><h2>Sieci komputerowe <span class="mono">· 20 kart</span></h2><div class="study-grid"><article class="study-card"><h3>Od aplikacji do ramki</h3><ol class="study-flow"><li>HTTP: dane</li><li>TCP: segment</li><li>IP: pakiet</li><li>Ethernet: ramka</li></ol><p>Przykład enkapsulacji HTTP na TCP i Ethernecie. Każda warstwa dodaje własne informacje. Port wskazuje usługę, IP identyfikuje adres sieciowy, a MAC służy do dostarczenia ramki w lokalnym segmencie.</p></article><article class="study-card"><h3>Podsieć IPv4 na przykładzie</h3><p class="study-formula">192.168.10.64/26 → 2⁶ = 64 adresy</p><div class="study-table" tabindex="0" role="region" aria-label="Podsieć IPv4 na przykładzie"><table><thead><tr><th scope="col">Rola</th><th scope="col">Adres</th></tr></thead><tbody><tr><th scope="row">Sieć</th><td>192.168.10.64</td></tr><tr><th scope="row">Hosty</th><td>192.168.10.65–192.168.10.126</td></tr><tr><th scope="row">Rozgłoszenie</th><td>192.168.10.127</td></tr></tbody></table></div><p>/26 oznacza 26 bitów prefiksu i 6 bitów hosta. Granice bloków w ostatnim oktecie wypadają co 64: 0, 64, 128, 192.</p></article><article class="study-card"><h3>TCP a UDP</h3><div class="study-table" tabindex="0" role="region" aria-label="TCP a UDP"><table><thead><tr><th scope="col">Cecha</th><th scope="col">TCP</th><th scope="col">UDP</th></tr></thead><tbody><tr><th scope="row">Dane aplikacji</th><td>Strumień bajtów</td><td>Oddzielne datagramy</td></tr><tr><th scope="row">Dostarczenie i kolejność</th><td>Retransmisje i składanie w kolejności</td><td>Zależne od aplikacji, jeśli są potrzebne</td></tr><tr><th scope="row">Początek komunikacji</th><td>SYN → SYN-ACK → ACK</td><td>Protokół wysyła datagram bez uzgadniania połączenia</td></tr></tbody></table></div></article><article class="study-card"><h3>Pierwsze kroki komunikacji</h3><div class="study-table" tabindex="0" role="region" aria-label="Pierwsze kroki komunikacji"><table><thead><tr><th scope="col">Potrzeba</th><th scope="col">Mechanizm</th></tr></thead><tbody><tr><th scope="row">Ustalić własne IP i konfigurację</th><td>DHCP</td></tr><tr><th scope="row">Odnaleźć IP dla nazwy</th><td>DNS, rekord A lub AAAA</td></tr><tr><th scope="row">Odnaleźć MAC bramy w IPv4</th><td>ARP</td></tr><tr><th scope="row">Wybrać trasę do zdalnego IP</th><td>Najdłuższy pasujący prefiks w tablicy routingu</td></tr></tbody></table></div><p>Adres IP pakietu wskazuje zdalny cel, a docelowy MAC na pierwszym odcinku zwykle należy do bramy. Router tworzy nową ramkę na kolejne łącze.</p></article><article class="study-card"><h3>Obliczanie adresu sieci</h3><p class="study-formula">192.168.10.77 AND 255.255.255.192 → 192.168.10.64</p><p>Operacja AND zachowuje bity prefiksu i zeruje bity hosta. W ostatnim oktecie 77 wpada w blok od 64 do 127.</p></article><article class="study-card"><h3>Dzielenie /24 na /27</h3><p class="study-formula">27 − 24 = 3 dodatkowe bity → 8 podsieci</p><p>Każdy blok ma 32 adresy. Pierwsze zakresy w ostatnim oktecie to 0–31, 32–63 i 64–95.</p></article><article class="study-card"><h3>Czy hosty są w tej samej podsieci?</h3><p class="study-formula">192.168.1.10/25 → sieć .0 · 192.168.1.200/25 → sieć .128</p><p>Host oblicza prefiks swojego adresu i adresu celu. Jeśli się różnią, zwykle wybiera odpowiedni następny skok z tablicy tras.</p></article><article class="study-card"><h3>Prywatne bloki IPv4</h3><p class="study-formula">10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16</p><p>Blok 172.16/12 kończy się na 172.31.255.255. Adres 172.32.0.1 nie należy do prywatnego zakresu RFC 1918.</p></article><article class="study-card"><h3>Najdłuższy pasujący prefiks</h3><p class="study-formula">10.1.2.9 pasuje do /0, 10.1.0.0/16 i 10.1.2.0/24 → /24</p><p>Router najpierw wybiera najbardziej szczegółową pasującą trasę. Trasa domyślna /0 pasuje do każdego celu.</p></article><article class="study-card"><h3>Uczenie tablicy MAC</h3><p class="study-formula">Ramka od A na porcie 2 → przełącznik zapamiętuje A → port 2</p><p>Przełącznik uczy się z adresu źródłowego. Znany adres docelowy wskazuje port, a nieznany może wywołać rozesłanie w obrębie VLAN-u.</p></article><article class="study-card"><h3>VLAN i domeny rozgłoszeniowe</h3><p class="study-formula">Porty VLAN 10 ↔ VLAN 10 · VLAN 20 ↔ VLAN 20</p><p>Przełącznik ogranicza rozgłoszenia do danego VLAN-u. Komunikację IP między VLAN-ami realizuje urządzenie warstwy trzeciej.</p></article><article class="study-card"><h3>PAT krok po kroku</h3><p class="study-formula">10.0.0.5:53100 → 203.0.113.8:61001</p><p>Router zapisuje mapowanie adresu i portu, żeby poprawnie skierować odpowiedź. Inny host może korzystać z tego samego publicznego IP przez odrębne mapowanie.</p></article><article class="study-card"><h3>TTL w drodze</h3><p class="study-formula">TTL 3 → 2 → 1 → pakiet odrzucony</p><p>Każdy router zmniejsza TTL. Po wyczerpaniu może zwrócić ICMP Time Exceeded, z czego korzysta traceroute.</p></article><article class="study-card"><h3>IPv6 i skracanie adresu</h3><p class="study-formula">2001:0db8:0:0:0:0:0:12 → 2001:db8::12</p><p>Początkowe zera grup można pominąć. Zapis :: może wystąpić raz i zastępuje kolejne zerowe grupy.</p></article><article class="study-card"><h3>Odkrywanie sąsiadów w IPv6</h3><p class="study-formula">Neighbor Solicitation → Neighbor Advertisement</p><p>Neighbor Discovery używa ICMPv6 do ustalenia adresu warstwy łącza dla sąsiada. Mechanizm obsługuje też odkrywanie routerów i sprawdzanie osiągalności.</p></article><article class="study-card"><h3>Przydział IPv4 przez DHCP</h3><p class="study-formula">Discover → Offer → Request → ACK</p><p>Klient szuka serwera, dostaje ofertę, prosi o wybraną konfigurację, a serwer ją potwierdza. Dzierżawa może obejmować maskę, bramę i DNS.</p></article><article class="study-card"><h3>Rekordy DNS</h3><p class="study-formula">A → IPv4 · AAAA → IPv6 · MX → poczta · CNAME → alias</p><p>Zapytanie określa nazwę i typ rekordu. Każdy typ odpowiada na inny rodzaj pytania o domenę.</p></article><article class="study-card"><h3>HTTPS i TLS</h3><p class="study-formula">Klient → negocjacja TLS i walidacja certyfikatu → dane HTTP chronione przez TLS</p><p>Przy prawidłowej walidacji klient uwierzytelnia serwer dla nazwy, a TLS chroni poufność i integralność danych sesji.</p></article><article class="study-card"><h3>Routing OSPF i BGP</h3><p class="study-formula">OSPF → topologia w domenie · BGP → prefiksy i polityka</p><p>OSPF wyznacza ścieżki na podstawie stanu łączy. BGP przekazuje informacje o osiągalności między systemami autonomicznymi i może rozprowadzać je w obrębie systemu.</p></article><article class="study-card"><h3>Z czego składa się opóźnienie?</h3><p class="study-formula">Transmisja + propagacja + kolejka + przetwarzanie</p><p>Pakiet o długości 1500 B na łączu 10 Mb/s wymaga 1,2 ms samej transmisji. Pozostałe składowe zależą m.in. od drogi sygnału i obciążenia urządzeń.</p></article></div></section><p class="study-links"><a href="#quizy">← Wróć do quizów</a></p></template>
+<footer><p>edu platform · Informatyka I stopnia</p></footer>
+<noscript>Włącz JavaScript w przeglądarce, aby uruchomić quizy.</noscript>
+<script>
+const subjects = [
+  {
+    "title": "Algorytmy i struktury danych",
+    "icon": "≋",
+    "topics": "Złożoność, sortowanie, drzewa i grafy",
+    "questions": [
+      {
+        "prompt": "Ile razy wykona się instrukcja x++ w pętli for (i=1; i\u003c=n; i*=2) dla n=20?",
+        "options": [
+          "5",
+          "4",
+          "10",
+          "20"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "Kolejne wartości i to 1, 2, 4, 8 i 16. Podwajanie licznika daje Θ(log n) iteracji."
+      },
+      {
+        "prompt": "Jaka jest złożoność T(n)=2T(n/2)+n, gdy T(1)=Θ(1)?",
+        "options": [
+          "Θ(n²)",
+          "Θ(n log n)",
+          "Θ(log n)",
+          "Θ(n)"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Na każdym poziomie drzewa rekurencji łączna praca wynosi Θ(n). Poziomów jest Θ(log n)."
+      },
+      {
+        "prompt": "Co jest prawdą o stosie LIFO?",
+        "options": [
+          "Ostatni dodany element schodzi pierwszy",
+          "Może przechowywać ramki wywołań",
+          "Pierwszy dodany element schodzi pierwszy",
+          "Usuwanie ze środka jest operacją stosu"
+        ],
+        "correct": [
+          0,
+          1
+        ],
+        "explanation": "Stos udostępnia wierzchołek. Przy wywołaniach funkcji najpierw kończy się ostatnia aktywna funkcja."
+      },
+      {
+        "prompt": "Które sortowania są stabilne w standardowym wariancie?",
+        "options": [
+          "Sortowanie przez kopcowanie",
+          "Sortowanie przez wstawianie, z przesuwaniem tylko większych elementów",
+          "Sortowanie przez scalanie, z wyborem z lewej połowy przy remisie",
+          "Sortowanie przez wybór z zamianą elementów"
+        ],
+        "correct": [
+          1,
+          2
+        ],
+        "explanation": "Stabilność zachowuje kolejność elementów o równych kluczach. Wstawianie bez przesuwania równych i scalanie z właściwym rozstrzyganiem remisu spełniają ten warunek."
+      },
+      {
+        "prompt": "Jaki jest koszt odczytu elementu A[i] w tablicy o stałym rozmiarze rekordu?",
+        "options": [
+          "Θ(i)",
+          "Θ(log i)",
+          "Θ(1)",
+          "Θ(n)"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "Adres wyznacza się bez przechodzenia po elementach jako adres początku plus i razy rozmiar rekordu."
+      },
+      {
+        "prompt": "Co umożliwia wyszukiwanie binarne w czasie Θ(log n) w najgorszym przypadku?",
+        "options": [
+          "Nieuporządkowana tablica",
+          "Uporządkowana tablica z dostępem przez indeks",
+          "Dowolny stos",
+          "Dowolna lista jednokierunkowa"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Po porównaniu ze środkiem odrzuca się połowę kandydatów. Tablica pozwala odczytać środek w stałym czasie."
+      },
+      {
+        "prompt": "Jakie operacje na kopcu minimalnym mają koszt O(log n) w najgorszym przypadku?",
+        "options": [
+          "Wstawienie",
+          "Usunięcie minimum",
+          "Znajdowanie dowolnego klucza",
+          "Usunięcie elementu o znanym indeksie kopca"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Wstawienie i wskazane usunięcia naprawiają porządek wzdłuż ścieżki o długości O(log n). Dowolny klucz może wymagać przeglądu kopca."
+      },
+      {
+        "prompt": "Który algorytm znajduje najkrótszą ścieżkę w liczbie krawędzi w grafie nieważonym?",
+        "options": [
+          "DFS",
+          "BFS",
+          "Kruskal",
+          "Scalanie"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "BFS odwiedza wierzchołki warstwami według odległości od startu. Po pierwszym odkryciu wierzchołka znamy minimalną liczbę krawędzi."
+      },
+      {
+        "prompt": "Co opisuje tablicę haszującą z łańcuchowaniem?",
+        "options": [
+          "Dwa różne klucze mogą trafić do jednego koszyka",
+          "Przy dobrym haszowaniu i ograniczonym zapełnieniu oczekiwany koszt wyszukania to O(1)",
+          "Wyszukiwanie zawsze działa w O(1)",
+          "Wszystkie klucze są przechowywane w kolejności rosnącej"
+        ],
+        "correct": [
+          0,
+          1
+        ],
+        "explanation": "Kolizje trafiają do wspólnego koszyka. Przy niekorzystnym rozkładzie wszystkie klucze mogą trafić do jednego łańcucha, dając koszt Θ(n)."
+      },
+      {
+        "prompt": "Co uzyskamy przez przejście in-order w BST z różnymi kluczami?",
+        "options": [
+          "Klucze rosnąco",
+          "Klucze malejąco",
+          "Najpierw wszystkie liście",
+          "Porządek wstawiania"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "In-order odwiedza lewe poddrzewo, korzeń, a następnie prawe poddrzewo. Ta kolejność odpowiada rosnącym kluczom w BST."
+      },
+      {
+        "prompt": "Co jest prawdą o Dijkstrze w standardowej wersji?",
+        "options": [
+          "Rozwiązuje problem wszystkich par w jednym przebiegu",
+          "Działa dla nieujemnych wag",
+          "Może zawieść przy ujemnej krawędzi nawet bez ujemnego cyklu",
+          "Wymaga grafu nieskierowanego"
+        ],
+        "correct": [
+          1,
+          2
+        ],
+        "explanation": "Algorytm uznaje najmniejszą tymczasową odległość za ustaloną. Ujemna krawędź może później obniżyć tę odległość."
+      },
+      {
+        "prompt": "Ile krawędzi ma drzewo z 12 wierzchołkami?",
+        "options": [
+          "12",
+          "11",
+          "10",
+          "23"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Każdy wierzchołek poza wybranym korzeniem ma jednego rodzica. To daje n−1 krawędzi."
+      },
+      {
+        "prompt": "Co charakteryzuje porządek topologiczny?",
+        "options": [
+          "Dla każdej krawędzi u→v wierzchołek u stoi przed v",
+          "Istnieje dla każdego grafu skierowanego",
+          "Graf skierowany z cyklem go nie ma",
+          "Jest zawsze unikatowy"
+        ],
+        "correct": [
+          0,
+          2
+        ],
+        "explanation": "Krawędź narzuca kolejność. Cykl prowadzi do sprzeczności, a niezależne wierzchołki mogą mieć kilka poprawnych kolejności."
+      },
+      {
+        "prompt": "Jaki jest amortyzowany koszt dopisania elementu do tablicy dynamicznej rosnącej dwukrotnie?",
+        "options": [
+          "Θ(n)",
+          "Θ(log n)",
+          "Θ(1)",
+          "Θ(n log n)"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "Pojedyncze powiększenie może kosztować Θ(n). Koszty kolejnych kopii tworzą sumę geometryczną, więc łącznie n dopisań kosztuje Θ(n)."
+      },
+      {
+        "prompt": "Które techniki wykorzystują wyniki podproblemów zapisane w pamięci?",
+        "options": [
+          "Memoizacja",
+          "Tabulacja",
+          "Zachłanny wybór minimum w każdej iteracji",
+          "Przeszukiwanie bez zapamiętywania"
+        ],
+        "correct": [
+          0,
+          1
+        ],
+        "explanation": "Memoizacja uzupełnia pamięć na żądanie, a tabulacja wypełnia ją w kolejności zależności."
+      },
+      {
+        "prompt": "Czas quicksorta przy wybieraniu najmniejszego elementu jako pivota na każdym kroku dla różnych kluczy wynosi…",
+        "options": [
+          "Θ(n log n)",
+          "Θ(n²)",
+          "Θ(log n)",
+          "Θ(n)"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Podział tworzy części o rozmiarze 0 i n−1. Suma kosztów podziałów to Θ(n²)."
+      },
+      {
+        "prompt": "Co opisuje algorytm Kruskala?",
+        "options": [
+          "Rozważa krawędzie według rosnącej wagi",
+          "Pomija krawędzie tworzące cykl",
+          "Wyznacza odległości z jednego źródła",
+          "Buduje minimalne drzewo rozpinające w spójnym grafie nieskierowanym"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Krawędź dołączamy, gdy łączy różne składowe. Strukturą wspierającą to sprawdzenie jest union-find."
+      },
+      {
+        "prompt": "Ile pamięci zajmuje lista sąsiedztwa grafu o V wierzchołkach i E krawędziach?",
+        "options": [
+          "Θ(V²)",
+          "Θ(E²)",
+          "Θ(V+E)",
+          "Θ(log V)"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "Potrzeba wpisu dla każdego wierzchołka i jednego lub dwóch wpisów na krawędź, zależnie od skierowania."
+      },
+      {
+        "prompt": "Które warunki są potrzebne w counting sort w typowej wersji indeksowanej kluczem?",
+        "options": [
+          "Klucze da się zamienić na całkowite indeksy",
+          "Rozmiar zakresu kluczy wpływa na pamięć",
+          "Dane muszą być już posortowane",
+          "Każdy klucz występuje najwyżej raz"
+        ],
+        "correct": [
+          0,
+          1
+        ],
+        "explanation": "Dla kluczy z zakresu 0…k algorytm zlicza wystąpienia. Czas wynosi Θ(n+k), więc duży zakres jest kosztowny."
+      },
+      {
+        "prompt": "Jaka jest dolna granica najgorszego czasu sortowania porównaniowego n różnych kluczy?",
+        "options": [
+          "Ω(n log n)",
+          "Ω(log n)",
+          "Ω(n²)",
+          "Ω(2ⁿ)"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "Drzewo decyzji ma co najmniej n! liści dla możliwych permutacji. Jego wysokość to co najmniej log₂(n!) = Θ(n log n)."
+      }
+    ]
+  },
+  {
+    "title": "Architektura komputerów",
+    "icon": "▦",
+    "topics": "Procesor, pamięć i reprezentacja danych",
+    "questions": [
+      {
+        "prompt": "Jaki zakres ma 8-bitowa liczba ze znakiem w kodzie U2?",
+        "options": [
+          "−127…127",
+          "−128…127",
+          "−128…128",
+          "0…255"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Najstarszy bit ma wagę −128, a suma wag pozostałych bitów to 127."
+      },
+      {
+        "prompt": "Jaka jest dziesiętna wartość szesnastkowego 0x2F?",
+        "options": [
+          "32",
+          "46",
+          "47",
+          "62"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "Cyfra F to 15. Wartość wynosi 2×16 + 15 = 47."
+      },
+      {
+        "prompt": "Co wystąpi przy 8-bitowym dodawaniu U2 liczb 100 i 60?",
+        "options": [
+          "Przepełnienie ze znakiem",
+          "Wynik bitowy 10100000",
+          "Wynik interpretowany jako 160",
+          "Wynik interpretowany jako −96"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Suma 160 ma postać 10100000. W 8-bitowym U2 ten wzorzec oznacza 160−256 = −96, więc zaszło przepełnienie."
+      },
+      {
+        "prompt": "Ile bitów potrzeba do wskazania bajtu wewnątrz linii cache o rozmiarze 64 B?",
+        "options": [
+          "5",
+          "6",
+          "8",
+          "64"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "64 = 2⁶, więc przesunięcie w obrębie linii zajmuje 6 najmłodszych bitów adresu."
+      },
+      {
+        "prompt": "Co wykorzystuje pamięć podręczna?",
+        "options": [
+          "Lokalność czasową",
+          "Lokalność przestrzenną",
+          "Fakt, że każdy dostęp trafia w inną stronę",
+          "Brak powtarzalności adresów"
+        ],
+        "correct": [
+          0,
+          1
+        ],
+        "explanation": "Ostatnio użyte dane często wracają, a kolejne odczyty często dotyczą sąsiednich adresów. Cache pobiera całe linie, by wykorzystać to sąsiedztwo."
+      },
+      {
+        "prompt": "Cache ma czas dostępu 2 ns, współczynnik chybień 5% i dodatkową karę 60 ns za chybienie. Ile wynosi AMAT?",
+        "options": [
+          "5 ns",
+          "3 ns",
+          "62 ns",
+          "12 ns"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "AMAT = czas trafienia + odsetek chybień × kara = 2 + 0,05×60 = 5 ns."
+      },
+      {
+        "prompt": "Które stwierdzenia dotyczą potokowania?",
+        "options": [
+          "Może zwiększyć przepustowość",
+          "Zawsze skraca czas wykonania pojedynczej instrukcji",
+          "Zależności danych mogą powodować przestoje",
+          "Błędna predykcja skoku może wymusić odrzucenie części pracy"
+        ],
+        "correct": [
+          0,
+          2,
+          3
+        ],
+        "explanation": "Potok nakłada etapy kilku instrukcji. Zależności i błędne przewidywania ograniczają liczbę instrukcji kończonych w jednostce czasu."
+      },
+      {
+        "prompt": "Czym zajmuje się TLB?",
+        "options": [
+          "Przechowuje ostatnie translacje adresów wirtualnych",
+          "Przechowuje pliki systemowe",
+          "Dekoduje instrukcje SIMD",
+          "Buforuje wyłącznie wyniki ALU"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "TLB buforuje mapowanie stron wirtualnych na ramki fizyczne wraz z informacjami potrzebnymi do dostępu. Chybienie TLB może wymagać odczytu tablic stron."
+      },
+      {
+        "prompt": "Strony mają po 4 KiB. Ile bitów adresu stanowi przesunięcie w stronie?",
+        "options": [
+          "10",
+          "11",
+          "12",
+          "16"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "4 KiB = 4096 bajtów = 2¹², więc 12 bitów wskazuje bajt w stronie."
+      },
+      {
+        "prompt": "Co jest prawdą o DRAM i SRAM?",
+        "options": [
+          "DRAM wymaga odświeżania",
+          "SRAM jest typowa dla cache procesora",
+          "Obie utrzymują dane po odłączeniu zasilania",
+          "DRAM przechowuje stan bitu za pomocą ładunku"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Ładunek komórki DRAM stopniowo zanika. SRAM przechowuje stan w układzie bistabilnym tak długo, jak dostaje zasilanie."
+      },
+      {
+        "prompt": "Jak zapisze się 0x12345678 od najniższego adresu w little-endian?",
+        "options": [
+          "12 34 56 78",
+          "78 56 34 12",
+          "34 12 78 56",
+          "87 65 43 21"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Najmniej znaczący bajt, 0x78, trafia pod najniższy adres. Kolejne bajty to 0x56, 0x34 i 0x12."
+      },
+      {
+        "prompt": "Które stwierdzenia opisują DMA?",
+        "options": [
+          "Kontroler może przesyłać bloki danych bez kopiowania każdego słowa przez CPU",
+          "CPU zazwyczaj konfiguruje transfer",
+          "Każdy bajt wymaga osobnego przerwania",
+          "Transfer może zakończyć się przerwaniem"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Procesor ustawia parametry transferu. Kontroler realizuje go sam, a zakończenie może zostać zasygnalizowane przerwaniem."
+      },
+      {
+        "prompt": "Jaka jest idealna przepustowość 64-bitowej magistrali przy jednym transferze na cykl i 100 MHz?",
+        "options": [
+          "100 MB/s",
+          "640 MB/s",
+          "800 MB/s",
+          "6,4 MB/s"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "Jeden transfer to 8 B. Przy 100 milionach transferów na sekundę daje to 800 milionów B/s."
+      },
+      {
+        "prompt": "Czym różni się ISA od mikroarchitektury?",
+        "options": [
+          "ISA określa wymagania widoczne dla programu",
+          "Dwie mikroarchitektury mogą realizować tę samą ISA",
+          "ISA określa dokładny rozmiar każdej cache",
+          "Mikroarchitektura opisuje sposób realizacji procesora"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "ISA definiuje m.in. instrukcje i rejestry architektoniczne. Potoki, bufory i cache mogą się różnić między realizacjami."
+      },
+      {
+        "prompt": "Co wykonuje ALU?",
+        "options": [
+          "Operacje arytmetyczne i logiczne",
+          "Translację nazw domen",
+          "Obsługę plików",
+          "Odświeżanie pamięci DRAM"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "ALU wykonuje m.in. dodawanie, odejmowanie i operacje bitowe zgodnie ze sterowaniem procesora."
+      },
+      {
+        "prompt": "Co jest prawdą o IEEE 754?",
+        "options": [
+          "Występują reprezentacje NaN",
+          "Występują dodatnia i ujemna nieskończoność",
+          "Każdy ułamek dziesiętny jest reprezentowany dokładnie w binary32",
+          "Istnieją dwa wzorce zera ze znakiem"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Standard przewiduje wartości specjalne i zera ±0. Ułamki takie jak 0,1 wymagają zaokrąglenia w binarnym formacie o skończonej precyzji."
+      },
+      {
+        "prompt": "Co zyskujemy dzięki SIMD?",
+        "options": [
+          "Jedna instrukcja może przetwarzać wiele elementów danych",
+          "Każdy element otrzymuje niezależny strumień instrukcji",
+          "Procesor automatycznie podwaja częstotliwość",
+          "Kod eliminuje wszystkie odwołania do pamięci"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "SIMD wykonuje tę samą operację na wielu polach rejestru wektorowego, np. dodaje kilka par liczb naraz."
+      },
+      {
+        "prompt": "Ile czasu zajmą 2 mld instrukcji przy średnim CPI=1,5 i zegarze 3 GHz?",
+        "options": [
+          "0,5 s",
+          "1 s",
+          "1,5 s",
+          "9 s"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Czas = liczba instrukcji × CPI / częstotliwość = 2×10⁹ × 1,5 / 3×10⁹ = 1 s."
+      },
+      {
+        "prompt": "Które stwierdzenia dotyczą cache write-back?",
+        "options": [
+          "Zmiana może trafić najpierw wyłącznie do cache",
+          "Zmodyfikowana linia może mieć ustawiony bit dirty",
+          "Każdy zapis natychmiast aktualizuje niższy poziom",
+          "Brudną linię trzeba zapisać przed zastąpieniem"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Write-back odkłada aktualizację niższego poziomu. Znacznik dirty wskazuje, że linia zawiera zmianę wymagającą zapisu."
+      },
+      {
+        "prompt": "Jeżeli 25% czasu programu jest seryjne, jakie maksimum przyspieszenia daje prawo Amdahla przy nieskończenie wielu rdzeniach?",
+        "options": [
+          "2×",
+          "3×",
+          "4×",
+          "25×"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "Część równoległa może w granicy zająć pomijalnie mało czasu. Pozostaje 25% pierwotnego czasu, więc limit wynosi 1/0,25 = 4."
+      }
+    ]
+  },
+  {
+    "title": "Programowanie obiektowe",
+    "icon": "◇",
+    "topics": "Klasy, polimorfizm, SOLID i wzorce",
+    "questions": [
+      {
+        "prompt": "Czym jest instancja klasy?",
+        "options": [
+          "Konkretnym obiektem utworzonym według definicji klasy",
+          "Nazwą pakietu",
+          "Deklaracją metody",
+          "Kodem źródłowym klasy"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "Klasa określa strukturę i zachowanie. Instancja ma własną tożsamość i może mieć własny stan."
+      },
+      {
+        "prompt": "Co może wspierać hermetyzację?",
+        "options": [
+          "Pola prywatne",
+          "Metody pilnujące niezmienników",
+          "Publiczne udostępnienie modyfikowalnej listy wewnętrznej",
+          "Zwracanie niemodyfikowalnego widoku, gdy wystarczy odczyt"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Hermetyzacja chroni stan wewnętrzny i pozwala kontrolować zmiany. Publiczne udostępnienie modyfikowalnej listy może ominąć walidację."
+      },
+      {
+        "prompt": "W Javie Animal a = new Dog(), a Dog przesłania speak(). Która wersja zostanie wywołana przez a.speak()?",
+        "options": [
+          "Animal",
+          "Dog",
+          "Obie naraz",
+          "Wyboru dokonuje nazwa zmiennej"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Przesłonięte metody instancyjne wybiera się na podstawie rzeczywistego typu obiektu podczas wykonania."
+      },
+      {
+        "prompt": "Co jest przeciążeniem metod w Javie?",
+        "options": [
+          "Ta sama nazwa, różne typy parametrów",
+          "Ta sama metoda przesłonięta przez podklasę",
+          "Ta sama sygnatura i tylko inny typ zwracany",
+          "Ta sama nazwa, różna liczba parametrów"
+        ],
+        "correct": [
+          0,
+          3
+        ],
+        "explanation": "O przeciążeniu decyduje lista typów parametrów. Sam typ zwracany nie wystarcza do rozróżnienia metod."
+      },
+      {
+        "prompt": "Który przykład najlepiej odpowiada relacji „ma” przez kompozycję?",
+        "options": [
+          "Zamówienie zawiera pozycje zamówienia",
+          "Pies jest zwierzęciem",
+          "Koło jest figurą geometryczną",
+          "Moderator jest użytkownikiem"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "Pozycje składają się na zamówienie. Pozostałe propozycje opisują relacje podtypu."
+      },
+      {
+        "prompt": "Które zachowania wspierają zasadę podstawienia Liskov?",
+        "options": [
+          "Podtyp zachowuje obietnice typu bazowego",
+          "Podtyp wzmacnia warunki wejściowe bazowej metody",
+          "Kod klienta działa poprawnie po podstawieniu podtypu",
+          "Podtyp usuwa gwarancję dotyczącą wyniku"
+        ],
+        "correct": [
+          0,
+          2
+        ],
+        "explanation": "Podtyp musi respektować kontrakt bazowy. Nie może wymagać więcej od wywołującego ani gwarantować mniej w wyniku."
+      },
+      {
+        "prompt": "Co najlepiej ilustruje odwrócenie zależności?",
+        "options": [
+          "Usługa zależy od interfejsu repozytorium",
+          "Usługa zawsze tworzy konkretne repozytorium w swoim konstruktorze",
+          "Usługa odczytuje prywatne pola bazy",
+          "Moduł jest kopiowany do każdej klasy"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "Logika wysokiego poziomu opiera się na abstrakcji, a szczegóły infrastruktury ją implementują."
+      },
+      {
+        "prompt": "Które rozwiązania ułatwiają utrzymanie niezmienności obiektu?",
+        "options": [
+          "Inicjalizacja stanu w konstruktorze",
+          "Kopie obronne modyfikowalnych argumentów",
+          "Zwracanie bezpośrednio wewnętrznej modyfikowalnej referencji",
+          "Udostępnianie tylko operacji, które nie zmieniają istniejącego stanu"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Brak setterów to za mało, jeśli kod zewnętrzny zachowuje referencję do modyfikowalnego elementu stanu."
+      },
+      {
+        "prompt": "Który wzorzec pasuje do wymiennych algorytmów naliczania rabatu?",
+        "options": [
+          "Observer",
+          "Strategy",
+          "Adapter",
+          "Decorator"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Strategy wydziela alternatywne algorytmy za wspólnym interfejsem. Klient może podmienić sposób liczenia rabatu."
+      },
+      {
+        "prompt": "Co opisuje Observer?",
+        "options": [
+          "Wiele obiektów może subskrybować zdarzenia jednego obiektu",
+          "Źródło może powiadamiać subskrybentów o zmianie",
+          "Ma na celu zamianę niezgodnego interfejsu na zgodny",
+          "Zawsze ogranicza liczbę instancji do jednej"
+        ],
+        "correct": [
+          0,
+          1
+        ],
+        "explanation": "Observer tworzy zależność jeden-do-wielu. Źródło zgłasza zmianę zarejestrowanym odbiorcom."
+      },
+      {
+        "prompt": "W Javie a.equals(b) zwraca true. Co musi być prawdą?",
+        "options": [
+          "a == b",
+          "a.hashCode() == b.hashCode()",
+          "a i b mają inne adresy",
+          "Obiekty muszą być napisami"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Równe obiekty muszą mieć identyczny hashCode, by kolekcje haszujące mogły znaleźć je w odpowiednim koszyku."
+      },
+      {
+        "prompt": "Co jest prawdą o konstruktorach w Javie?",
+        "options": [
+          "Mogą być przeciążone",
+          "Są dziedziczone",
+          "Podklasa może wywołać konstruktor nadklasy przez super(...)",
+          "Nie mają deklarowanego typu wyniku"
+        ],
+        "correct": [
+          0,
+          2,
+          3
+        ],
+        "explanation": "Konstruktor inicjalizuje obiekt. Podklasy mają własne konstruktory i mogą wybrać odpowiednią inicjalizację klasy bazowej."
+      },
+      {
+        "prompt": "Po co rozdzielić duży interfejs drukarki ze skanerem na dwa mniejsze?",
+        "options": [
+          "Żeby klient drukujący nie zależał od operacji skanowania",
+          "Żeby uniemożliwić implementację obu operacji",
+          "Żeby każda metoda była statyczna",
+          "Żeby zwiększyć sprzężenie"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "Zasada segregacji interfejsów ogranicza zależności klientów do operacji, których rzeczywiście potrzebują."
+      },
+      {
+        "prompt": "Co pasuje do wstrzykiwania zależności przez konstruktor?",
+        "options": [
+          "Obiekt otrzymuje współpracownika jako argument",
+          "Test może przekazać implementację testową",
+          "Konstruktor musi sam wyszukać usługę w globalnym rejestrze",
+          "Współpracownik może implementować wspólny interfejs"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Przekazanie zależności z zewnątrz ujawnia wymagania klasy i ułatwia podmianę implementacji w teście."
+      },
+      {
+        "prompt": "Który wzorzec pozwala użyć istniejącego obiektu z niezgodnym interfejsem?",
+        "options": [
+          "Adapter",
+          "Observer",
+          "Strategy",
+          "Singleton"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "Adapter tłumaczy operacje oczekiwane przez klienta na wywołania obsługiwane przez istniejący obiekt."
+      },
+      {
+        "prompt": "Co charakteryzuje klasę abstrakcyjną w Javie?",
+        "options": [
+          "Może definiować pola instancyjne",
+          "Może mieć metody z implementacją",
+          "Można ją utworzyć bezpośrednio przez new Nazwa()",
+          "Może mieć konstruktor uruchamiany przez podklasy"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Klasa abstrakcyjna może współdzielić stan i kod. Obiekt tworzy się przez konkretną podklasę."
+      },
+      {
+        "prompt": "Kod eksportu PDF i walidacji zamówienia jest w jednej klasie. Która zasada bezpośrednio sugeruje rozdzielenie?",
+        "options": [
+          "Segregacja interfejsów",
+          "Jedna odpowiedzialność",
+          "Podstawienie Liskov",
+          "Hermetyzacja danych"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Zmiana formatu eksportu i zmiana reguł zamówienia to niezależne powody do zmiany klasy."
+      },
+      {
+        "prompt": "Co opisuje Decorator?",
+        "options": [
+          "Opakowuje obiekt za zgodnym interfejsem",
+          "Może dodawać zachowanie przed lub po delegowanym wywołaniu",
+          "Wymaga edycji klasy opakowywanego obiektu",
+          "Można zagnieżdżać kilka dekoratorów"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Dekorator deleguje do opakowanego obiektu i dodaje funkcję, np. pomiar czasu lub kompresję."
+      },
+      {
+        "prompt": "Jaki problem może powstać po zmianie pola klucza używanego w hashCode, gdy klucz jest już w HashMap?",
+        "options": [
+          "Odczyt może szukać w niewłaściwym koszyku",
+          "Mapa automatycznie przebuduje się przy zmianie pola",
+          "Klucz stanie się typem prostym",
+          "Kolejność wszystkich elementów stanie się rosnąca"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "Mapa umieściła klucz na podstawie wcześniejszego hasha. Po zmianie pola wyszukiwanie może użyć innego hasha."
+      },
+      {
+        "prompt": "Co sprzyja niskiemu sprzężeniu między modułami?",
+        "options": [
+          "Małe i jawne kontrakty",
+          "Zależność od prywatnych szczegółów implementacji drugiego modułu",
+          "Przekazywanie tylko potrzebnych danych",
+          "Mutowanie przez moduły wspólnego globalnego stanu"
+        ],
+        "correct": [
+          0,
+          2
+        ],
+        "explanation": "Wąski kontrakt ogranicza liczbę szczegółów, które jeden moduł musi znać o drugim."
+      }
+    ]
+  },
+  {
+    "title": "Probabilistyka i statystyka",
+    "icon": "∿",
+    "topics": "Rozkłady, estymacja i testy hipotez",
+    "questions": [
+      {
+        "prompt": "Dwa niezależne zdarzenia mają P(A)=0,4 oraz P(B)=0,5. Jakie jest P(A∪B)?",
+        "options": [
+          "0,2",
+          "0,7",
+          "0,9",
+          "0,1"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "P(A∪B)=0,4+0,5−0,4×0,5=0,7. Część wspólną odejmujemy, bo została policzona dwa razy."
+      },
+      {
+        "prompt": "Kiedy dla P(B)>0 zachodzi P(A∣B)=P(A)?",
+        "options": [
+          "Gdy A i B są niezależne",
+          "Gdy B jest dopełnieniem A i P(A)=0,5",
+          "Gdy P(A∩B)=P(A)P(B)",
+          "Dla każdej pary zdarzeń"
+        ],
+        "correct": [
+          0,
+          2
+        ],
+        "explanation": "Definicja prawdopodobieństwa warunkowego daje P(A∣B)=P(A∩B)/P(B). Równość z P(A) to warunek niezależności."
+      },
+      {
+        "prompt": "1% produktów ma wadę. Test wykrywa 90% wadliwych i daje wynik dodatni u 9% sprawnych. Jaki odsetek dodatnich wyników dotyczy wadliwych?",
+        "options": [
+          "Ok. 9,2%",
+          "90%",
+          "1%",
+          "99%"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "Wzór Bayesa daje 0,01×0,90/(0,01×0,90+0,99×0,09) ≈ 0,092. Sprawnych produktów jest dużo więcej, więc generują większość dodatnich wyników."
+      },
+      {
+        "prompt": "Jakie warunki opisują model dwumianowy B(n,p)?",
+        "options": [
+          "Ustalona liczba prób",
+          "Niezależne próby",
+          "To samo prawdopodobieństwo sukcesu w każdej próbie",
+          "Zmienna zlicza liczbę prób potrzebnych do pierwszego sukcesu"
+        ],
+        "correct": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "Rozkład dwumianowy zlicza sukcesy w n niezależnych próbach Bernoulliego o tym samym p. Czas do pierwszego sukcesu to model geometryczny."
+      },
+      {
+        "prompt": "Ile wynosi P(X=2) dla X∼B(3, 0,5)?",
+        "options": [
+          "1/8",
+          "1/4",
+          "3/8",
+          "1/2"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "Dokładnie dwa sukcesy mogą wystąpić w trzech układach. Każdy ma prawdopodobieństwo (1/2)³, więc wynik to 3/8."
+      },
+      {
+        "prompt": "Co jest prawdą o wartości oczekiwanej i wariancji przy skończonych drugich momentach?",
+        "options": [
+          "E(X+Y)=E(X)+E(Y) także dla zależnych X i Y",
+          "Var(3X)=9Var(X)",
+          "Var(X+5)=Var(X)+5",
+          "Dla niezależnych X i Y wariancje się sumują"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Wartość oczekiwana jest liniowa. Stała nie zmienia rozrzutu, a skalowanie przez a mnoży wariancję przez a². Niezależność zeruje kowariancję."
+      },
+      {
+        "prompt": "Jaka jest mediana liczb 1, 3, 8, 10?",
+        "options": [
+          "3",
+          "5,5",
+          "8",
+          "6"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Przy parzystej liczbie danych mediana jest średnią dwóch środkowych wartości: (3+8)/2=5,5."
+      },
+      {
+        "prompt": "Które miary są zwykle odporne na pojedynczą skrajną obserwację w dużej próbie?",
+        "options": [
+          "Mediana",
+          "Rozstęp międzykwartylowy",
+          "Średnia arytmetyczna",
+          "Rozstęp maksimum minus minimum"
+        ],
+        "correct": [
+          0,
+          1
+        ],
+        "explanation": "Mediana i kwartyle zależą od pozycji w szeregu. Jedna skrajna obserwacja może silnie przesunąć średnią lub maksimum."
+      },
+      {
+        "prompt": "Ile wynosi z-score obserwacji 70, jeśli średnia to 50, a odchylenie standardowe 10?",
+        "options": [
+          "0,5",
+          "2",
+          "7",
+          "20"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "z=(70−50)/10=2. Wynik leży dwa odchylenia standardowe powyżej średniej."
+      },
+      {
+        "prompt": "Co dla ustalonego poziomu ufności i znanego σ zwęża przedział ufności średniej?",
+        "options": [
+          "Większa liczebność próby",
+          "Mniejsze σ",
+          "Zwiększenie poziomu ufności",
+          "Podwojenie wszystkich wartości i σ"
+        ],
+        "correct": [
+          0,
+          1
+        ],
+        "explanation": "Połówka szerokości to z×σ/√n. Rośnie z poziomem ufności, a maleje ze wzrostem n lub spadkiem σ."
+      },
+      {
+        "prompt": "Co oznacza 95-procentowy przedział ufności w interpretacji częstościowej?",
+        "options": [
+          "95% przedziałów skonstruowanych tą procedurą w powtarzanych próbach pokrywa parametr przy spełnionych założeniach",
+          "95% obserwacji zawsze mieści się w przedziale",
+          "95% wyników testu ma p\u003c0,05",
+          "Parametr zmienia się po każdym losowaniu"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "Parametr jest stały. Losowa jest próba i wynikające z niej granice. Poziom ufności opisuje pokrycie w powtórzeniach."
+      },
+      {
+        "prompt": "Które zdania dotyczą testowania hipotez?",
+        "options": [
+          "Błąd I rodzaju to odrzucenie prawdziwej H₀",
+          "Błąd II rodzaju to nieodrzucenie fałszywej H₀",
+          "Moc to 1−β dla wskazanej alternatywy",
+          "p-value to prawdopodobieństwo, że H₀ jest prawdziwa"
+        ],
+        "correct": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "Poziom α kontroluje częstość fałszywych odrzuceń. Moc to szansa odrzucenia H₀ przy określonej alternatywie. p-value oblicza się przy założeniu H₀."
+      },
+      {
+        "prompt": "Jeżeli p=0,03, a wcześniej ustalono α=0,05, jaka jest decyzja?",
+        "options": [
+          "Odrzucamy H₀",
+          "Potwierdzamy H₀",
+          "Podnosimy α do 0,1",
+          "Przyjmujemy, że efekt jest duży"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "p≤α oznacza odrzucenie H₀ według reguły testu. Istotność statystyczna sama nie mierzy rozmiaru efektu."
+      },
+      {
+        "prompt": "Które zdania o korelacji Pearsona są prawdziwe?",
+        "options": [
+          "Mierzy siłę zależności liniowej",
+          "Może wynosić zero przy silnej zależności nieliniowej",
+          "Korelacja dowodzi przyczynowości",
+          "Jest wrażliwa na obserwacje odstające"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Pearson odnosi się do związku liniowego. Dla symetrycznego X i zależności Y=X² korelacja może wynosić zero mimo ścisłej zależności."
+      },
+      {
+        "prompt": "W próbie z 36 wynikami znane σ=12. Jaki jest błąd standardowy średniej przy niezależnych obserwacjach?",
+        "options": [
+          "2",
+          "3",
+          "6",
+          "12"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "Błąd standardowy to σ/√n=12/6=2."
+      },
+      {
+        "prompt": "Co mówi klasyczne centralne twierdzenie graniczne dla i.i.d. o skończonej dodatniej wariancji?",
+        "options": [
+          "Standaryzowana średnia zbiega rozkładem do N(0,1)",
+          "Każda obserwacja staje się normalna",
+          "Rozkład pierwotny musi być normalny",
+          "Liczebność próby wpływa na przybliżenie"
+        ],
+        "correct": [
+          0,
+          3
+        ],
+        "explanation": "Normalność dotyczy granicznego rozkładu standaryzowanej średniej. Tempo przybliżenia zależy również od wyjściowego rozkładu."
+      },
+      {
+        "prompt": "Jaki test służy typowo do sprawdzenia niezależności dwóch cech kategorialnych w tabeli kontyngencji z dostatecznymi licznościami?",
+        "options": [
+          "Test t jednej średniej",
+          "Test chi-kwadrat niezależności",
+          "Test korelacji Pearsona dla dwóch pomiarów ciągłych",
+          "Test mediany jednej próby"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Porównujemy liczności obserwowane z oczekiwanymi przy niezależności. Oczekiwana liczność to suma wiersza razy suma kolumny podzielone przez liczebność próby."
+      },
+      {
+        "prompt": "Dla Y=2X+3 jakie relacje zachodzą?",
+        "options": [
+          "E(Y)=2E(X)+3",
+          "Var(Y)=4Var(X)",
+          "SD(Y)=2SD(X)",
+          "Var(Y)=2Var(X)+3"
+        ],
+        "correct": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "Przesunięcie zmienia położenie, a mnożenie przez 2 podwaja odchylenie standardowe i pomnaża wariancję przez cztery."
+      },
+      {
+        "prompt": "Jaki rozkład pasuje do liczby zgłoszeń w godzinę w jednorodnym procesie Poissona?",
+        "options": [
+          "Normalny",
+          "Jednostajny ciągły",
+          "Poissona",
+          "Wykładniczy"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "Rozkład Poissona opisuje liczbę zdarzeń w ustalonym przedziale. Rozkład wykładniczy opisuje czas oczekiwania między zdarzeniami."
+      },
+      {
+        "prompt": "Co zwykle może zniekształcić uogólnienie wyników ankiety na populację?",
+        "options": [
+          "Dobór badanych wyłącznie spośród aktywnych użytkowników forum",
+          "Systematyczny brak odpowiedzi jednej grupy",
+          "Użycie większej próby losowej przy tym samym poprawnym schemacie",
+          "Pytanie sugerujące odpowiedź"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Selekcja, brak odpowiedzi i sugestia w treści mogą powodować błąd systematyczny. Duża próba sama go nie usuwa."
+      }
+    ]
+  },
+  {
+    "title": "Sieci komputerowe",
+    "icon": "⌘",
+    "topics": "Protokoły, adresacja IP i routing",
+    "questions": [
+      {
+        "prompt": "Ile użytecznych adresów hostów ma typowa podsieć IPv4 /26?",
+        "options": [
+          "62",
+          "64",
+          "126",
+          "30"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "Zostaje 6 bitów hosta, czyli 64 adresy. Adres sieci i rozgłoszeniowy zajmują dwa."
+      },
+      {
+        "prompt": "Które adresy należą do 192.168.10.64/26 i mogą być adresami hostów?",
+        "options": [
+          "192.168.10.65",
+          "192.168.10.64",
+          "192.168.10.126",
+          "192.168.10.127"
+        ],
+        "correct": [
+          0,
+          2
+        ],
+        "explanation": "Zakres bloku to 64–127. Adres sieci to 64, broadcast to 127, a hosty to 65–126."
+      },
+      {
+        "prompt": "Który protokół w IPv4 ustala adres MAC następnego skoku w lokalnej sieci Ethernet?",
+        "options": [
+          "DNS",
+          "ARP",
+          "TCP",
+          "HTTP"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "ARP mapuje adres IPv4 na adres warstwy łącza w lokalnym segmencie. Dla zdalnego celu host zwykle szuka MAC bramy."
+      },
+      {
+        "prompt": "Co zapewnia TCP działającej aplikacji?",
+        "options": [
+          "Uporządkowany strumień bajtów",
+          "Zachowanie granic wiadomości aplikacji",
+          "Retransmisję utraconych segmentów według mechanizmów protokołu",
+          "Sterowanie przepływem"
+        ],
+        "correct": [
+          0,
+          2,
+          3
+        ],
+        "explanation": "TCP składa bajty w kolejności i retransmituje dane. Aplikacja potrzebuje własnego sposobu rozpoznawania granic wiadomości w strumieniu."
+      },
+      {
+        "prompt": "Jaka jest kolejność segmentów nawiązujących standardowe połączenie TCP?",
+        "options": [
+          "ACK, SYN, SYN-ACK",
+          "SYN, ACK, SYN-ACK",
+          "SYN, SYN-ACK, ACK",
+          "FIN, SYN, ACK"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "Inicjator wysyła SYN, druga strona odpowiada SYN-ACK, a ostatni ACK potwierdza odpowiedź."
+      },
+      {
+        "prompt": "Co opisuje UDP?",
+        "options": [
+          "Zachowuje granice datagramów",
+          "Samodzielnie gwarantuje dostarczenie",
+          "Może zostać użyty do ruchu czasu rzeczywistego",
+          "Nie gwarantuje kolejności dostarczania"
+        ],
+        "correct": [
+          0,
+          2,
+          3
+        ],
+        "explanation": "UDP przekazuje niezależne datagramy bez mechanizmu retransmisji i porządkowania. Aplikacja może dodać potrzebne gwarancje."
+      },
+      {
+        "prompt": "Który rekord DNS mapuje nazwę na adres IPv6?",
+        "options": [
+          "A",
+          "AAAA",
+          "MX",
+          "CNAME"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "AAAA zawiera adres IPv6. Rekord A służy do IPv4, a MX wskazuje obsługę poczty."
+      },
+      {
+        "prompt": "Jakie parametry może przekazać DHCPv4?",
+        "options": [
+          "Adres i maskę",
+          "Bramę domyślną",
+          "Adres serwera DNS",
+          "Adres MAC karty jako obowiązkową zmianę sprzętową"
+        ],
+        "correct": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "DHCP przydziela konfigurację IP, a opcje mogą określić bramę i serwery DNS."
+      },
+      {
+        "prompt": "Router ma pasujące wpisy /0, /16 i /24. Który wybiera przy standardowym longest prefix match?",
+        "options": [
+          "/0",
+          "/16",
+          "/24",
+          "Najstarszy wpis"
+        ],
+        "correct": [
+          2
+        ],
+        "explanation": "Najdłuższy pasujący prefiks oznacza najbardziej szczegółowy wpis routingu. Metryki mogą rozstrzygać wybór między trasami do tego samego prefiksu."
+      },
+      {
+        "prompt": "Co jest prawdą o typowym przełączniku warstwy 2?",
+        "options": [
+          "Uczy się z adresów MAC źródłowych",
+          "Wysyłając znany unicast, korzysta z MAC docelowego",
+          "Traktuje VLAN-y jako osobne domeny rozgłoszeniowe",
+          "Zawsze wybiera wyjście na podstawie IP"
+        ],
+        "correct": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "Switch buduje tablicę MAC na podstawie ramek wejściowych. Dla znanego MAC przekazuje ramkę do odpowiedniego portu w obrębie VLAN-u."
+      },
+      {
+        "prompt": "Co zmniejsza każdy router obsługujący przesyłany pakiet IPv4?",
+        "options": [
+          "TTL",
+          "Port TCP źródłowy",
+          "Rozmiar pola adresu IPv4",
+          "Numer sekwencyjny TCP"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "TTL ogranicza liczbę przeskoków. Po wyczerpaniu router odrzuca pakiet i zwykle może wysłać ICMP Time Exceeded."
+      },
+      {
+        "prompt": "Które zakresy są prywatne zgodnie z RFC 1918?",
+        "options": [
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16",
+          "169.254.0.0/16"
+        ],
+        "correct": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "RFC 1918 określa trzy wymienione bloki. 169.254.0.0/16 służy do adresacji link-local."
+      },
+      {
+        "prompt": "Jak działa typowy PAT używany w domowym routerze?",
+        "options": [
+          "Tłumaczy adresy i rozróżnia przepływy m.in. portami",
+          "Przyznaje każdemu hostowi osobny publiczny IPv4",
+          "Szyfruje pakiety w tunelu",
+          "Zastępuje DNS"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "PAT pozwala wielu hostom współdzielić publiczny adres przez różne mapowania portów transportowych."
+      },
+      {
+        "prompt": "Co dotyczy IPv6?",
+        "options": [
+          "Adres ma 128 bitów",
+          "Do odkrywania sąsiadów stosuje Neighbor Discovery z ICMPv6",
+          "Pakiety broadcast pełnią tę samą rolę co w IPv4",
+          "Obsługuje multicast"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "IPv6 ma 128-bitowe adresy i zastępuje m.in. ARP mechanizmami Neighbor Discovery. Wiele zastosowań broadcastu przejmuje multicast."
+      },
+      {
+        "prompt": "Która para adresów jest w tej samej podsieci przy masce /25?",
+        "options": [
+          "192.168.1.10 i 192.168.1.200",
+          "192.168.1.10 i 192.168.1.126",
+          "192.168.1.127 i 192.168.1.128",
+          "192.168.1.2 i 192.168.2.2"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "/25 dzieli ostatni oktet na bloki 0–127 i 128–255. Adresy .10 i .126 należą do pierwszego bloku."
+      },
+      {
+        "prompt": "Co gwarantuje poprawnie zestawiony HTTPS przy poprawnej walidacji certyfikatu?",
+        "options": [
+          "Poufność danych przesyłanych w sesji TLS",
+          "Integralność danych w sesji TLS",
+          "Uwierzytelnienie serwera dla sprawdzanej nazwy",
+          "Całkowite ukrycie adresu IP serwera"
+        ],
+        "correct": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "TLS szyfruje i chroni integralność komunikacji. Walidacja certyfikatu wiąże serwer z nazwą, a adres IP nadal służy do routingu."
+      },
+      {
+        "prompt": "Czego standardowo używa ping?",
+        "options": [
+          "ICMP Echo Request i Echo Reply",
+          "TCP SYN i FIN",
+          "ARP Reply jako odpowiedzi z dowolnej sieci",
+          "DNS MX"
+        ],
+        "correct": [
+          0
+        ],
+        "explanation": "Ping wysyła żądanie ICMP Echo i mierzy czas do odpowiedzi. Brak odpowiedzi może wynikać z filtrowania."
+      },
+      {
+        "prompt": "Które zdania opisują routing dynamiczny?",
+        "options": [
+          "OSPF jest protokołem stanu łącza",
+          "BGP rozgłasza osiągalność prefiksów między systemami autonomicznymi",
+          "DNS zastępuje protokoły routingu",
+          "Zmiana topologii może wywołać aktualizację tras"
+        ],
+        "correct": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "OSPF buduje obraz topologii w domenie routingu. BGP obsługuje wymianę tras i polityk między sieciami oraz dystrybucję tras wewnątrz AS."
+      },
+      {
+        "prompt": "Ile podsieci /27 można wydzielić z jednego bloku /24?",
+        "options": [
+          "4",
+          "8",
+          "16",
+          "32"
+        ],
+        "correct": [
+          1
+        ],
+        "explanation": "Trzy dodatkowe bity prefiksu dają 2³=8 podsieci po 32 adresy każda."
+      },
+      {
+        "prompt": "Co wpływa na opóźnienie przesłania pakietu wieloma łączami?",
+        "options": [
+          "Czas propagacji sygnału",
+          "Czas oczekiwania w kolejce",
+          "Czas wypchnięcia bitów na łącze",
+          "Czas wyświetlania strony po odebraniu całego pakietu"
+        ],
+        "correct": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "Opóźnienie składa się z propagacji, kolejkowania, transmisji i przetwarzania. Zwiększenie przepustowości skraca transmisję, lecz nie skraca samej propagacji."
+      }
+    ]
+  }
+];
+const app = document.querySelector('#app');
+let subject, questions, index, misses, review;
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+}
+function shuffle(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function focusHeading() {
+  app.querySelector('h1').focus();
+  window.scrollTo(0, 0);
+}
+function home(focus = true) {
+  document.title = 'edu platform — quizy z informatyki';
+  app.innerHTML = `
+    <section class="hero">
+      <div class="tag">INFORMATYKA · STUDIA I STOPNIA</div>
+      <h1 tabindex="-1">Nauka do<br><span>egzaminów.</span></h1>
+      <p>Wybierz przedmiot, sprawdź swoją wiedzę i powtórz pytania, w których zdarzył Ci się błąd.</p>
+    </section>
+    <h2 class="section-title">Wybierz przedmiot</h2>
+    <div class="grid">${subjects.map((item, i) => `
+      <article class="card">
+        <span class="icon" aria-hidden="true">${item.icon}</span>
+        <h3>${escapeHtml(item.title)}</h3>
+        <p class="muted">${escapeHtml(item.topics)}</p>
+        <span class="mono">${item.questions.length} PYTAŃ</span>
+        <button data-subject="${i}" aria-label="Rozpocznij quiz: ${escapeHtml(item.title)}">Rozpocznij quiz <span aria-hidden="true">→</span></button>
+      </article>`).join('')}</div>`;
+  app.querySelectorAll('[data-subject]').forEach(button => button.onclick = () => {
+    subject = subjects[Number(button.dataset.subject)];
+    start(subject.questions);
+  });
+  if (focus) focusHeading();
+}
+function start(list, retry = false) {
+  questions = shuffle(list);
+  index = 0;
+  misses = [];
+  review = retry;
+  document.title = subject.title + ' — edu platform';
+  renderQuestion();
+}
+function quizHeader() {
+  return `<div class="quiz-header"><button class="ghost" id="home">← Przedmioty</button><span class="mono">${escapeHtml(subject.title)}</span></div>`;
+}
+function bindHome() {
+  document.querySelector('#home').onclick = () => home();
+}
+function renderQuestion() {
+  const question = questions[index];
+  const multi = question.correct.length > 1;
+  const options = shuffle(question.options.map((label, original) => ({label, original})));
+  app.innerHTML = `<section class="quiz">${quizHeader()}
+    <div class="mono">${review ? 'POWTÓRKA · ' : ''}PYTANIE ${index + 1} Z ${questions.length}</div>
+    <progress aria-label="Sprawdzone pytania" value="${index}" max="${questions.length}"></progress>
+    <article class="question">
+      <span class="tag">${multi ? 'WIELOKROTNY WYBÓR' : 'JEDNOKROTNY WYBÓR'}</span>
+      <h1 tabindex="-1" id="prompt">${escapeHtml(question.prompt)}</h1>
+      <div id="answer-panel">
+        <fieldset>
+          <legend class="muted">${multi ? 'Zaznacz wszystkie poprawne odpowiedzi.' : 'Zaznacz jedną poprawną odpowiedź.'}</legend>
+          ${options.map(option => `<label class="option"><input type="${multi ? 'checkbox' : 'radio'}" name="answer" value="${option.original}"><span>${escapeHtml(option.label)}</span></label>`).join('')}
+        </fieldset>
+        <div id="feedback" aria-live="polite"></div>
+        <div class="actions"><button id="check" type="button" disabled>Sprawdź odpowiedź</button></div>
+      </div>
+    </article></section>`;
+  bindHome();
+  const panel = app.querySelector('#answer-panel');
+  const fieldset = panel.querySelector('fieldset');
+  const check = panel.querySelector('#check');
+  fieldset.onchange = () => { check.disabled = !fieldset.querySelector('input:checked'); };
+  check.onclick = () => {
+    const picked = Array.from(fieldset.querySelectorAll('input:checked'), input => Number(input.value));
+    if (!picked.length || fieldset.disabled) return;
+    const correct = picked.length === question.correct.length && picked.every(value => question.correct.includes(value));
+    if (!correct) misses.push(question);
+    fieldset.disabled = true;
+    panel.querySelectorAll('.option').forEach(label => {
+      const input = label.querySelector('input');
+      const isCorrect = question.correct.includes(Number(input.value));
+      if (isCorrect || input.checked) {
+        label.classList.add(isCorrect ? 'ok' : 'wrong');
+        label.querySelector('span').append(isCorrect ? ' — poprawna' : ' — błędnie zaznaczona');
+      }
+    });
+    const feedback = panel.querySelector('#feedback');
+    feedback.className = correct ? 'feedback' : 'feedback bad';
+    feedback.innerHTML = `<strong>${correct ? 'Poprawna odpowiedź' : 'Odpowiedź niepoprawna lub niepełna'}</strong><p>${escapeHtml(question.explanation)}</p>`;
+    app.querySelector('progress').value = index + 1;
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.textContent = index + 1 === questions.length ? 'Zobacz wynik →' : 'Następne pytanie →';
+    check.replaceWith(next);
+    next.onclick = () => {
+      index++;
+      if (index === questions.length) renderResult();
+      else renderQuestion();
+    };
+    next.focus({preventScroll:true});
+    feedback.scrollIntoView({block:'nearest'});
+  };
+  focusHeading();
+}
+function renderResult() {
+  const count = questions.length - misses.length;
+  app.innerHTML = `<section class="quiz">${quizHeader()}<article class="question">
+    <span class="tag">${review ? 'POWTÓRKA' : 'QUIZ UKOŃCZONY'}</span>
+    <h1 tabindex="-1">Twój wynik</h1>
+    <p class="score">${count} / ${questions.length}</p>
+    <p>${Math.round(100 * count / questions.length)}% poprawnych odpowiedzi</p>
+    <div class="actions">
+      ${misses.length ? `<button id="retry">Powtórz błędy (${misses.length})</button>` : ''}
+      <button id="restart" class="${misses.length ? 'ghost' : ''}">Rozwiąż cały quiz ponownie</button>
+    </div></article></section>`;
+  bindHome();
+  const retry = app.querySelector('#retry');
+  if (retry) retry.onclick = () => start(misses, true);
+  app.querySelector('#restart').onclick = () => start(subject.questions);
+  focusHeading();
+}
+function route(focus = false) {
+  const section = location.hash;
+  const study = /^#materialy(?:-[1-5])?$/.test(section);
+  document.querySelector('#quiz-link').setAttribute('aria-current', study ? 'false' : 'page');
+  document.querySelector('#study-link').setAttribute('aria-current', study ? 'page' : 'false');
+  if (!study) {
+    home(focus);
+    return;
+  }
+  document.title = 'Materiały — edu platform';
+  if (!app.querySelector('.study-hero')) {
+    app.replaceChildren(document.querySelector('#study-board').content.cloneNode(true));
+    if (focus) focusHeading();
+  }
+  if (section !== '#materialy') {
+    document.getElementById(section.slice(1)).scrollIntoView();
+  } else {
+    window.scrollTo(0, 0);
+  }
+}
+window.addEventListener('hashchange', () => route(true));
+document.querySelector('#quiz-link').addEventListener('click', () => {
+  if (location.hash === '#quizy') home();
+});
+document.querySelector('#study-link').addEventListener('click', () => {
+  if (location.hash === '#materialy') focusHeading();
+});
+route();
+</script>
+</body>
+</html>
